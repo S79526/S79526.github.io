@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bento Grid - Science Agrotechnology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /*
+        ----------------------------------
+        1. CSS Reset & Global Styles
+        ----------------------------------
+        */
+        :root {
+            /* Color Palette */
+            --color-background: #F4F7F9; /* Soft Grey Background */
+            --color-card-bg: #FFFFFF;    /* White Card Background */
+            --color-text-primary: #1F2937; /* Dark Grey Text */
+            --color-text-secondary: #6B7280; /* Medium Grey Sub-text */
+            --color-accent: #05445E;     /* Deep Ocean Blue Accent (UMT Theme) */
+            --color-border: #E5E7EB;     /* Light Grey Border */
+            --color-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+
+            /* Typography */
+            --font-family-sans: 'Inter', sans-serif;
+
+            /* Spacing */
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            padding: var(--spacing-xl) var(--spacing-md);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #033245; /* Slightly darker accent on hover */
+        }
+
+        /*
+        ----------------------------------
+        2. Bento Grid Layout
+        ----------------------------------
+        */
+        .bento-grid {
+            display: grid;
+            gap: var(--spacing-md); /* Gap between cards */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-card {
+            background-color: var(--color-card-bg);
+            border-radius: var(--spacing-md);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--color-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Subtle hover effect */
+        }
+
+        .bento-card:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /*
+        ----------------------------------
+        3. Card Specific Styles (Mobile First)
+        ----------------------------------
+        */
+        /* Default: All cards are 1 column (stacked vertically) on mobile */
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .card-content {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+        }
+
+        .card-accent-text {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        /* Card 1: Profile - Placeholder for large content */
+        #card-profile .profile-header h1 {
+            font-size: 2rem;
+            color: var(--color-text-primary);
+        }
+
+        #card-profile .profile-header p {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-md);
+            font-weight: 500;
+        }
+
+        #card-profile .tagline {
+            font-style: italic;
+            font-size: 1.25rem;
+            margin-top: var(--spacing-md);
+            color: var(--color-accent);
+        }
+        
+        #card-profile .social-links a {
+            margin-right: var(--spacing-md);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Card 2: Location & Card 5: Hobby - Smaller content */
+        #card-location, #card-hobby {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #card-location .time-display {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: var(--spacing-sm);
+            color: var(--color-accent);
+        }
+        
+        #card-techstack ul {
+            list-style: none; 
+            padding-left: 0;
+            columns: 2; /* 2-column layout for subjects on larger screens */
+            column-gap: var(--spacing-lg);
+        }
+        
+        #card-techstack ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Card 6: Playlist - Wide box */
+        #card-playlist {
+            /* Ensure content stretches on mobile */
+            text-align: center;
+        }
+
+        /*
+        ----------------------------------
+        4. Desktop/Tablet Responsiveness (Grid Layout)
+        ----------------------------------
+        */
+        @media (min-width: 768px) {
+            .bento-grid {
+                /* Define a 6-column grid for precise placement */
+                grid-template-columns: repeat(6, 1fr);
+                grid-auto-rows: minmax(180px, auto); /* Consistent row height */
+                gap: var(--spacing-lg);
+            }
+
+            /* --- Desktop Layout Mapping --- */
+
+            /* Card 1 (Profile): Large box (4 columns, 2 rows) */
+            #card-profile {
+                grid-column: span 4;
+                grid-row: span 2;
+                justify-content: space-between;
+            }
+
+            /* Card 2 (Location): Small box (2 columns, 1 row) */
+            #card-location {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            /* Card 3 (Tech Stack): Medium box (2 columns, 1 row) */
+            #card-techstack {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            /* Card 4 (Case Study): Medium box (2 columns, 1 row) */
+            #card-casestudy {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            /* Card 5 (Hobby): Small box (2 columns, 1 row) */
+            #card-hobby {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            /* Card 6 (Playlist): Wide box (6 columns, 1 row) - Stretches across the bottom */
+            #card-playlist {
+                grid-column: span 6;
+                grid-row: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bento-grid">
+
+        <div id="card-profile" class="bento-card">
+            <div class="profile-header">
+                <h1>NUR AINA SOLEHA BINTI YUSOF</h1>
+                <p>
+                    <span class="card-accent-text">Science Agrotechnology Program</span><br>
+                    Year 1 Student
+                </p>
+            </div>
+            <div class="profile-details">
+                 <p class="tagline">
+                    "Where Science Grows the Future.."
+                </p>
+            </div>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">UMT Portal</a>
+            </div>
+        </div>
+
+        <div id="card-location" class="bento-card">
+            <div class="card-title">Current Base</div>
+            <p class="card-content">
+                UMT, <span class="card-accent-text">Kuala Nerus</span>
+            </p>
+            <div class="time-display">10:12 AM</div>
+        </div>
+
+        <div id="card-techstack" class="bento-card">
+            <div class="card-title">Core Subjects</div>
+            <ul class="card-content">
+                <li>• Microbiology</li>
+                <li>• Soil Science</li>
+                <li>• System Computer</li>
+                <li>• Philosophy and Current Issues</li>
+                <li>• Ethics and Civilization</li>
+                <li>• Basic of Entrepreneurship</li>
+                <li>• Integrity and Corruption</li>
+            </ul>
+        </div>
+
+        <div id="card-casestudy" class="bento-card">
+            <div class="card-title">Featured Project</div>
+            <p class="card-accent-text">From Lab to Land</p>
+            <p class="card-content">
+                Translated scientific research into practical agrotech solutions for measurable farm performance gains.
+            </p>
+            <a href="#" style="margin-top: auto;">Explore Research →</a>
+        </div>
+
+        <div id="card-hobby" class="bento-card">
+            <div class="card-title">Campus Life</div>
+            <p class="card-content">
+                Relaxing with <span class="card-accent-text">Evening walks at Pantai UMT</span>. A perfect break.
+            </p>
+        </div>
+
+        <div id="card-playlist" class="bento-card">
+            <div class="card-title">Study Soundtrack</div>
+            <p class="card-content" style="margin-bottom: var(--spacing-md);">
+                Focus mode initiated: Lo-fi beats for laboratory report writing.
+            </p>
+            <div style="background-color: var(--color-background); border-radius: 8px; padding: var(--spacing-md); color: var(--color-text-secondary); height: 80px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;">
+                [ Music Player Placeholder: Spotify / YouTube Music Embed Area ]
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.querySelector('.time-display');
+            if (timeElement) {
+                // Formatting time for 12-hour clock (e.g., 10:12 AM)
+                timeElement.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            }
+        }
+        // Set initial time (using the context time for now, but will update live)
+        document.querySelector('.time-display').textContent = '10:12 AM'; 
+        setInterval(updateTime, 60000); // Update every minute
+    </script>
+
+</body>
+</html>
