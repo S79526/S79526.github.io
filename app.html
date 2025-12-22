@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bento Grid - Science Agrotechnology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background: #F4F7F9;
+            --color-card-bg: #FFFFFF;
+            --color-text-primary: #1F2937;
+            --color-text-secondary: #6B7280;
+            --color-accent: #05445E;     
+            --color-border: #E5E7EB;
+            --color-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --font-family-sans: 'Inter', sans-serif;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-family-sans);
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-card {
+            background-color: var(--color-card-bg);
+            border-radius: var(--spacing-md);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--color-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .bento-card:hover { transform: translateY(-2px); }
+
+        .card-title { font-size: 1.125rem; font-weight: 600; }
+        .card-accent-text { color: var(--color-accent); font-weight: 600; }
+
+        /* Profile Card Background */
+        #card-profile {
+            background-image: url('bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #card-profile::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        #card-profile > div { position: relative; z-index: 2; }
+
+        /* Case Study Layout */
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Improved Button Styling */
+        .btn-focus {
+            display: block;
+            background-color: var(--color-accent);
+            color: #ffffff !important;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-focus:hover {
+            background-color: #033245;
+            box-shadow: 0 4px 12px rgba(5, 68, 94, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid { grid-template-columns: repeat(4, 1fr); }
+            #card-profile { grid-column: span 2; grid-row: span 2; }
+            #card-casestudy { grid-column: span 2; }
+            #card-playlist { grid-column: span 4; }
+        }
+
+        @media (max-width: 767px) {
+            .case-study-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bento-grid">
+        <div id="card-profile" class="bento-card">
+            <div>
+                <h1>NUR AINA SOLEHA BINTI YUSOF</h1>
+                <p class="card-accent-text" style="color:#A0C4FF">Science Agrotechnology</p>
+                <div style="margin-top:10px">
+                    <a href="https://github.com/S79526" style="color:#BEE3F8" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="card-location" class="bento-card">
+            <div class="card-title">Current Base</div>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--color-accent);" id="time">--:--</div>
+        </div>
+
+        <div id="card-techstack" class="bento-card">
+            <div class="card-title">Core Subjects</div>
+            <p style="font-size:0.85rem; color: #6B7280;">Microbiology, Soil Science, Systems.</p>
+        </div>
+
+        <div id="card-casestudy" class="bento-card">
+            <div class="case-study-grid">
+                <div>
+                    <div class="card-title">Featured Project</div>
+                    <p class="card-accent-text">From Lab to Land</p>
+                </div>
+                <div>
+                    <a href="https://s79526.github.io/focus-timer-app/app.html" class="btn-focus" target="_blank">Try My Focus Timer App</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="card-hobby" class="bento-card">
+            <div class="card-title">Campus Life</div>
+            <p>Pantai UMT Walks</p>
+        </div>
+
+        <div id="card-reflection" class="bento-card">
+            <div class="card-title">Agro Solutions</div>
+            <p style="font-size:0.85rem">Scientific efficiency in farming.</p>
+        </div>
+
+        <div id="card-playlist" class="bento-card">
+            <div class="card-title">Study Soundtrack</div>
+            <div style="background:#F4F7F9; padding:20px; border-radius:8px; text-align:center;">Lo-fi Beats</div>
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('time').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+        updateTime();
+        setInterval(updateTime, 60000);
+    </script>
+</body>
+</html>
